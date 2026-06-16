@@ -35,7 +35,7 @@ public class Main {
                 for(String dir:dirs){
                     File file=new File(dir,arg);
 
-                    if(file.exists()){
+                    if(file.exists() && file.canExecute()){
                         System.out.println(arg+" is "+file.getAbsolutePath());
                         found=true;
                         break;
