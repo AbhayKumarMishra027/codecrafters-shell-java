@@ -30,7 +30,11 @@ public class Main {
                     newDir=new File(currentDirectory,path);
                 }
                 if(newDir.exists()&& newDir.isDirectory()){
-                    currentDirectory=newDir;
+                    try{
+                        currentDirectory=newDir.getCanonicalFile();
+                    }catch(Exception e){
+                        currentDirectory=newDir;
+                    }
                 }else{
                     System.out.println("cd: "+path+": No such file or directory");
                 }
