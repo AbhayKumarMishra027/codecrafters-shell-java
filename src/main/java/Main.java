@@ -22,7 +22,13 @@ public class Main {
             if(command.startsWith("cd")){
                 String path=command.substring(3);
 
-                File newDir=new File(path);
+                File newDir;
+                if(path.startsWith("/")){
+                    newDir=new File(path);
+                }
+                else{
+                    newDir=new File(currentDirectory,path);
+                }
                 if(newDir.exists()&& newDir.isDirectory()){
                     currentDirectory=newDir;
                 }else{
