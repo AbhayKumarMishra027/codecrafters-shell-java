@@ -66,10 +66,8 @@ public class Main {
 
                 if (file.exists() && file.canExecute()) {
 
-                    String[] cmdWithPath = parts.clone();
-                    cmdWithPath[0] = file.getAbsolutePath();
-
-                    ProcessBuilder pb = new ProcessBuilder(cmdWithPath);
+                    PeocessBuilder pb=new ProcessBuilder(parts);
+                    pb.environment().put("PATH",System.getenv("PATH"));
                     pb.inheritIO();
 
                     Process process = pb.start();
