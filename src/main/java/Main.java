@@ -19,7 +19,7 @@ public class Main {
                 System.out.println(currentDirectory.getAbsolutePath());
                 continue;
             }
-            if(commands.startsWith("cd")){
+            if(command.startsWith("cd")){
                 String path=command.substring(3);
 
                 File newDir=new File(path);
