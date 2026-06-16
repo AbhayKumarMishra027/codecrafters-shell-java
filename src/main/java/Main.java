@@ -26,7 +26,7 @@ public class Main {
                 if(newDir.exists()&& newDir.isDirectory()){
                     currentDirectory=newDir;
                 }else{
-                    System.out.println("cd "+path+": No such file or directory");
+                    System.out.println("cd: "+path+": No such file or directory");
                 }
                 continue;
             }
