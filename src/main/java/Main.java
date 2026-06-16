@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.io.File;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -24,8 +25,23 @@ public class Main {
                 
                 if(arg.equals("echo")||arg.equals("exit")||arg.equals("type")){
                     System.out.println(arg+" is a shell builtin");
+                    continue;
                 }
-                else{
+                String pathEnv= System.getenv("PATH");
+                String[] dirs=pathEnv.split(File.pathSeparator);
+
+                boolean found=false;
+
+                for(String dir:dirs){
+                    File file=new File(dir,arg);
+
+                    if(file.exists()){
+                        System.out.println(arg+" is "+file.getAbsolutePath());
+                        found=true;
+                        break;
+                    }
+                }
+                if(!found){
                     System.out.println(arg+": not found");
                 }
                 continue;
