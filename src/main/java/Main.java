@@ -66,7 +66,7 @@ public class Main {
 
                 if (file.exists() && file.canExecute()) {
 
-                    PeocessBuilder pb=new ProcessBuilder(parts);
+                    ProcessBuilder pb=new ProcessBuilder(parts);
                     pb.environment().put("PATH",System.getenv("PATH"));
                     pb.inheritIO();
 
