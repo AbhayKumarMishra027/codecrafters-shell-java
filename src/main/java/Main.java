@@ -3,8 +3,20 @@ import java.io.File;
 import java.util.ArrayList;
 
 public class Main {
-    static Process backgroundProcess =null;
-    static String backgroundCommand =null;
+    static class Job{
+        int jobNumber;
+        Process process;
+        String command;
+
+        Job(int jobNummber,Process process,String command){
+            this.jobNumber=jobNumber;
+            this.process=process;
+            this.command=commmand;
+        }
+    }
+    static ArrayList<Job>jobsList=new ArrayList<>();
+    static int nextJobNumber=1;
+
     static ArrayList<String>parseCommand(String command){
         ArrayList<String> parts=new ArrayList<>();
         StringBuilder current=new StringBuilder();
@@ -119,8 +131,23 @@ public class Main {
                 continue;
             }
             if(command.equals("jobs")){
-                if(backgroundProcess != null && backgroundProcess.isAlive()){
-                    System.out.printf("[1]+ Running%-17s%s%n", "", backgroundCommand);
+                for(int i=0;i<jobsList.size();i++){
+                    Job job=jobsList.get(i);
+
+                    char marker=' ';
+
+                    if(i==jobsList.size()-1){
+                        marker='+';
+                    }else if(i==jobsList.size()-2){
+                        marker='-';
+                    }
+                    System.out.printf(
+                        "[%d]%c %-24s %s%n",
+                        job.jobNumber,
+                        marker,
+                        "Running",
+                        job.command
+                    );
                 }
                 continue;
             }
@@ -273,9 +300,15 @@ public class Main {
 
                     Process process = pb.start();
                     if(backgroundJob){
-                        backgroundProcess =process;
-                        backgroundCommand =command;
-                        System.out.println("[1] "+process.pid());
+                        int jobNumber=nextJobNumber++;
+                        jobsList.add(
+                            new Job(
+                                jobNumber,
+                                process,
+                                command+" &"
+                            )
+                        );
+                        System.out.println("["+jobNumber+"] "+process.pid());
                     }else{
                         process.waitFor();
                     }
