@@ -72,6 +72,20 @@ public class Main {
 
             String errorFile=null;
             String outputFile=null;
+            boolean appendMode=false;
+
+            if(command.contains("1>>")){
+                String[]redir=command.split("1>>",2);
+                command=redir[0].trim();
+                outputFile=redir[1].trim();
+                appendMode=true;
+            }
+            else if(command.contains(">>")){
+                String[]redir=command.split(">>",2);
+                command=redir[0].trim();
+                outputFile=redir[1].trim();
+                appendMode=true;
+            }
 
             if(command.contains("2>")){
                 String[]redir=command.split("2>",2);
@@ -127,10 +141,17 @@ public class Main {
                 String result=String.join(" ",argsList);
 
                 if(outputFile!=null){
-                    java.io.PrintWriter pw=new java.io.PrintWriter(outputFile);
-                    pw.println(result);
-                    pw.close();
-                }else{
+                    if(appendMode){
+                        java.io.FileWriter fw=new java.io.FileWriter(outputFile,true);
+                        fw.write(result+System.lineSeparator());
+                        fw.close();
+                    }else{
+                        java.io.PrintWriter pw=new java.io.PrintWriter(outputFile);
+                        pw.println(result);
+                        pw.close();
+                    }
+                }
+                else{
                     System.out.println(result);
                 }
                 if(errorFile!=null){
@@ -190,9 +211,19 @@ public class Main {
                     ProcessBuilder pb=new ProcessBuilder(parts);
                     pb.environment().put("PATH",System.getenv("PATH"));
 
-                    if(outputFile!=null){
-                        pb.redirectOutput(new File(outputFile));
-                    }else{
+                    if(outFile!=null){
+                        if(appendMode){
+                            pb.redirectOutput(
+                                ProcessBuilder.Redirect.appendTo(
+                                    new File(outputFile)
+                                )
+                            );
+                        }
+                        else{
+                            pb.redirectOutput(new File(outputFile));
+                        }
+                    }
+                    else{
                         pb.redirectOutput(ProcessBuilder.Redirect.INHERIT);
                     }
 
