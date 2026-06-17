@@ -70,14 +70,20 @@ public class Main {
             System.out.print("$ ");
             String command = scanner.nextLine();
 
+            String errorFile=null;
             String outputFile=null;
-            if(command.contains("1>")){
+
+            if(command.contains("2>")){
+                String[]redir=command.split("2>",2);
+                command=redir[0].trim();
+                errorFile=redir[1].trim();
+            }else if(command.contains("1>")){
                 String[]redir=command.split("1>",2);
                 command=redir[0].trim();
                 outputFile=redir[1].trim();
             }else if(command.contains(">")){
                 String[]redir=command.split(">",2);
-                command=redir[0].trim();
+                command.redir[0].trim();
                 outputFile=redir[1].trim();
             }
 
@@ -178,10 +184,14 @@ public class Main {
 
                     ProcessBuilder pb=new ProcessBuilder(parts);
                     pb.environment().put("PATH",System.getenv("PATH"));
+
                     if(outputFile!=null){
                         pb.redirectOutput(new File(outputFile));
-                        pb.redirectError(ProcessBuilder.Redirect.INHERIT);
-                    }else{
+                    }
+                    if(errorFile!=null){
+                        pb.redirectError(new File(errorFile));
+                    }
+                    if(outputFile==null && errorFile==null){
                         pb.inheritIO();
                     }
 
