@@ -1,5 +1,6 @@
 import java.util.Scanner;
 import java.io.File;
+import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -47,7 +48,9 @@ public class Main {
 
             if (command.startsWith("echo")) {
                 String text=command.substring(5);
-                StringBuilder ans=new StringBuilder();
+
+                ArrayList<String>argsList=new ArrayList<>();
+                StringBuilder current=new StringBuilder();
                 boolean insideQuotes=false;
 
                 for (int i=0;i<text.length();i++){
@@ -56,9 +59,20 @@ public class Main {
                         insideQuotes=!insideQuotes;
                         continue;
                     }
-                    ans.append(ch);
+                    if(ch==' '&& !insideQuotes){
+                        if(current.length()>0){
+                            argsList.add(current.toString());
+                            current.setLength(0);
+                        }
+                    }
+                    else{
+                        current.append(ch);
+                    }
                 }
-                System.out.println(ans.toString());
+                if(current.length()>0){
+                    argsList.add(current.toString());
+                }
+                System.out.println(String.join(" ",argsList));
                 continue;
             }
 
