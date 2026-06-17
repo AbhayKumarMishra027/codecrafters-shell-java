@@ -131,10 +131,10 @@ public class Main {
                 continue;
             }
             if(command.equals("jobs")){
-                ArrayList<job>removeJobs=new ArrayList<>();
+                ArrayList<Job>removeJobs=new ArrayList<>();
 
                 for(int i=0;i<jobsList.size();i++){
-                    Job job=jobList.get(i);
+                    Job job=jobsList.get(i);
                     char marker=' ';
 
                     if(i==jobsList.size()-1){
