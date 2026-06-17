@@ -6,16 +6,21 @@ public class Main {
     static ArrayList<String>parseCommand(String command){
         ArrayList<String> parts=new ArrayList<>();
         StringBuilder current=new StringBuilder();
-        boolean insideQuotes =false;
+        boolean insideSingleQuotes =false;
+        boolean insideDoubleQuotes =false;
 
         for(int i=0;i<command.length();i++){
             char ch = command.charAt(i);
 
-            if(ch=='\''){
-                insideQuotes = !insideQuotes;
+            if(ch=='\''&& !insideDoubleQuotes){
+                insideSingleQuotes = !insideSingleQuotes;
                 continue;
             }
-            if(ch==' ' && !insideQuotes){
+            if(ch=='"'&&!insideSingleQuotes){
+                insideDoubleQuotes=!insideDoubleQuotes;
+                continue;
+            }
+            if(ch==' ' && !insideSingleQuotes && !insideDoubleQuotes){
 
                 if(current.length()>0){
                     parts.add(current.toString());
