@@ -162,7 +162,7 @@ public class Main {
                 continue;
             }
             if(command.equals("jobs")){
-                reapJobs();
+                
                 ArrayList<Job>removeJobs=new ArrayList<>();
 
                 for(int i=0;i<jobsList.size();i++){
