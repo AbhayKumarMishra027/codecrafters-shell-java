@@ -74,6 +74,36 @@ public class Main {
         }
         return parts;
     }
+
+    static void reapJobs(){
+        ArrayList<Job>removeJobs=new ArrayList<>();
+        for(int i=0;i<jobsList.size();i++){
+            Job job=jobsList.get(i);
+
+            if(!job.process.isAlive()){
+                char marker=' ';
+                if(i==jobsList.size()-1){
+                    marker='+';
+                }else if(i==jobsList.size()-2){
+                    marker='-';
+                }
+                String doneCommand=job.command;
+                if(doneCommand.endsWith(" &")){
+                    doneCommand=doneCommand.substring(0,doneCommand.length()-2);
+                }
+                System.out.printf(
+                    "[%d]%c %-24s %s%n",
+                    job.jobNumber,
+                    marker,
+                    "Done",
+                    doneCommand
+                );
+                removeJobs.add(job);
+            }
+        }
+        jobsList.removeAll(removeJobs);
+    }
+
     public static void main(String[] args) throws Exception {
 
         Scanner scanner = new Scanner(System.in);
@@ -81,6 +111,7 @@ public class Main {
 
         while (true) {
 
+            reapJobs();
             System.out.print("$ ");
             String command = scanner.nextLine();
 
@@ -131,6 +162,7 @@ public class Main {
                 continue;
             }
             if(command.equals("jobs")){
+                reapJobs();
                 ArrayList<Job>removeJobs=new ArrayList<>();
 
                 for(int i=0;i<jobsList.size();i++){
@@ -151,13 +183,6 @@ public class Main {
                             "Running",
                             job.command
                         );
-                    }else{
-                        String doneCommand=job.command;
-                        if(doneCommand.endsWith(" &")){
-                            doneCommand=doneCommand.substring(0,doneCommand.length()-2);
-                        }
-                        System.out.printf("[%d]%c %-24s %s%n",job.jobNumber,marker,"Done",doneCommand);
-                        removeJobs.add(job);
                     }
                 }
                 jobsList.removeAll(removeJobs);
