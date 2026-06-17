@@ -46,7 +46,19 @@ public class Main {
             }
 
             if (command.startsWith("echo")) {
-                System.out.println(command.substring(5));
+                String text=command.substring(5);
+                StringBuilder ans=new StringBuilder();
+                boolean insideQuotes=false;
+
+                for (int i=0;i<text.length();i++){
+                    char ch=text.charAt(i);
+                    if(ch=='\''){
+                        insideQuotes=!insideQuotes;
+                        continue;
+                    }
+                    ans.append(ch);
+                }
+                System.out.println(ans.toString());
                 continue;
             }
 
