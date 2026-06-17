@@ -240,7 +240,7 @@ public class Main {
                         if(appendMode){
                             pb.redirectOutput(
                                 ProcessBuilder.Redirect.appendTo(
-                                    new File(outputFile);
+                                    new File(outputFile)
                                 )
                             );
                         }
