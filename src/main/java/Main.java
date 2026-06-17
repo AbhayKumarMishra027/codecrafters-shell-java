@@ -8,10 +8,21 @@ public class Main {
         StringBuilder current=new StringBuilder();
         boolean insideSingleQuotes =false;
         boolean insideDoubleQuotes =false;
+        boolean escaped=false;
 
         for(int i=0;i<command.length();i++){
             char ch = command.charAt(i);
 
+            if(escaped){
+                current.append(ch);
+                escaped=false;
+                continue;
+            }
+
+            if(ch=='\\'&& !insideSingleQuotes&&!insideDoubleQuotes){
+                escaped=true;
+                continue;
+            }
             if(ch=='\''&& !insideDoubleQuotes){
                 insideSingleQuotes = !insideSingleQuotes;
                 continue;
