@@ -73,6 +73,7 @@ public class Main {
             String errorFile=null;
             String outputFile=null;
             boolean appendMode=false;
+            boolean errorAppendMode=false;
 
             if(command.contains("1>>")){
                 String[]redir=command.split("1>>",2);
@@ -87,7 +88,13 @@ public class Main {
                 appendMode=true;
             }
 
-            if(command.contains("2>")){
+            if(command.contains("2>>")){
+                String[]redir=command.split("2>>",2);
+                command=redir[0].trim();
+                errorFile=redir[1].trim();
+                errorAppendMode=true;
+            }
+            else if(command.contains("2>")){
                 String[]redir=command.split("2>",2);
                 command=redir[0].trim();
                 errorFile=redir[1].trim();
@@ -155,7 +162,11 @@ public class Main {
                     System.out.println(result);
                 }
                 if(errorFile!=null){
-                    new java.io.PrintWriter(errorFile).close();
+                    if(errorAppendMode){
+                        new java.io.FileWriter(errorFile,true).close();
+                    }else{
+                        new java.io.PrintWriter(errorFile).close();
+                    }
                 }
 
                 continue;
@@ -228,7 +239,15 @@ public class Main {
                     }
 
                     if(errorFile!=null){
-                        pb.redirectError(new File(errorFile));
+                        if(errorAppendMode){
+                            pb.redirectError(
+                                ProcessBuilder.Redirect.appendTo(
+                                    new File(errorFile)
+                                )
+                            );
+                        }else{
+                            pb.redirectError(new File(errorFile));
+                        }
                     }else{
                         pb.redirectError(ProcessBuilder.Redirect.INHERIT);
                     }
