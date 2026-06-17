@@ -305,7 +305,7 @@ public class Main {
                             new Job(
                                 jobNumber,
                                 process,
-                                command+" &"
+                                command
                             )
                         );
                         System.out.println("["+jobNumber+"] "+process.pid());
