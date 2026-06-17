@@ -72,7 +72,7 @@ public class Main {
 
             String outputFile=null;
             if(command.contains("1>")){
-                String[]redir=command.spit("1>",2);
+                String[]redir=command.split("1>",2);
                 command=redir[0].trim();
                 outputFile=redir[1].trim();
             }else if(command.contains(">")){
