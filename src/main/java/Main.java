@@ -3,6 +3,34 @@ import java.io.File;
 import java.util.ArrayList;
 
 public class Main {
+    static ArrayList<String>parseCommand(String command){
+        ArrayList<String> parts=new ArrayList<>();
+        StringBuilder current=new StringBuilder();
+        boolean insideQuotes =false;
+
+        for(int i=0;i<command.length();i++){
+            char ch = command.charAt(i);
+
+            if(ch=='\''){
+                insideQuotes = !insideQuotes;
+                continue;
+            }
+            if(ch==' ' && !insideQuotes){
+
+                if(current.length()>0){
+                    parts.add(current.toString());
+                    current.setLength(0);
+                }
+
+            }else{
+                current.append(ch);
+            }
+        }
+        if(current.length()>0){
+            parts.add(current.toString());
+        }
+        return parts;
+    }
     public static void main(String[] args) throws Exception {
 
         Scanner scanner = new Scanner(System.in);
@@ -47,31 +75,9 @@ public class Main {
             }
 
             if (command.startsWith("echo")) {
-                String text=command.substring(5);
+                ArrayList<String>argsList=parseCommand(command);
+                argsList.remove(0);
 
-                ArrayList<String>argsList=new ArrayList<>();
-                StringBuilder current=new StringBuilder();
-                boolean insideQuotes=false;
-
-                for (int i=0;i<text.length();i++){
-                    char ch=text.charAt(i);
-                    if(ch=='\''){
-                        insideQuotes=!insideQuotes;
-                        continue;
-                    }
-                    if(ch==' '&& !insideQuotes){
-                        if(current.length()>0){
-                            argsList.add(current.toString());
-                            current.setLength(0);
-                        }
-                    }
-                    else{
-                        current.append(ch);
-                    }
-                }
-                if(current.length()>0){
-                    argsList.add(current.toString());
-                }
                 System.out.println(String.join(" ",argsList));
                 continue;
             }
@@ -108,7 +114,8 @@ public class Main {
                 continue;
             }
 
-            String[] parts = command.split(" ");
+            ArrayList<String>partsList=parseCommand(command);
+            String[]parts=partsList.toArray(new String[0]);
             String cmd = parts[0];
 
             String pathEnv = System.getenv("PATH");
