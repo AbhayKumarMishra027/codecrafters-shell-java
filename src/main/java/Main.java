@@ -13,6 +13,19 @@ public class Main {
         for(int i=0;i<command.length();i++){
             char ch = command.charAt(i);
 
+            if(ch=='\\'&&insideDoubleQuotes){
+                if(i+1<command.length()){
+                    char next=command.charAt(i+1);
+                    if(next=='\\'||next=='"'){
+                        current.append(next);
+                        i++;
+                        continue;
+                    }
+                }
+                current.append(ch);
+                continue;
+            }
+
             if(escaped){
                 current.append(ch);
                 escaped=false;
