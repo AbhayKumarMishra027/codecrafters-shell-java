@@ -211,7 +211,7 @@ public class Main {
                     ProcessBuilder pb=new ProcessBuilder(parts);
                     pb.environment().put("PATH",System.getenv("PATH"));
 
-                    if(outFile!=null){
+                    if(outputFile!=null){
                         if(appendMode){
                             pb.redirectOutput(
                                 ProcessBuilder.Redirect.appendTo(
