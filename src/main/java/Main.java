@@ -116,6 +116,9 @@ public class Main {
                 System.out.println(currentDirectory.getAbsolutePath());
                 continue;
             }
+            if(command.contains("jobs")){
+                continue;
+            }
             if(command.startsWith("cd")){
                 String path=command.substring(3);
                 if(path.equals("~")){
@@ -177,7 +180,7 @@ public class Main {
 
                 String arg = command.substring(5);
 
-                if (arg.equals("echo") || arg.equals("exit") || arg.equals("type")||arg.equals("pwd")||arg.equals("cd")) {
+                if(arg.equals("echo") || arg.equals("exit") || arg.equals("type")||arg.equals("pwd")||arg.equals("cd")||arg.equals("jobs")) {
                     System.out.println(arg + " is a shell builtin");
                     continue;
                 }
