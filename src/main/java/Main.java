@@ -75,7 +75,13 @@ public class Main {
             boolean appendMode=false;
             boolean errorAppendMode=false;
 
-            if(command.contains("1>>")){
+            if(command.contains("2>>")){
+                String[]redir=command.split("2>>",2);
+                command=redir[0].trim();
+                errorFile=redir[1].trim();
+                errorAppendMode=true;
+            }
+            else if(command.contains("1>>")){
                 String[]redir=command.split("1>>",2);
                 command=redir[0].trim();
                 outputFile=redir[1].trim();
@@ -87,22 +93,17 @@ public class Main {
                 outputFile=redir[1].trim();
                 appendMode=true;
             }
-
-            if(command.contains("2>>")){
-                String[]redir=command.split("2>>",2);
-                command=redir[0].trim();
-                errorFile=redir[1].trim();
-                errorAppendMode=true;
-            }
             else if(command.contains("2>")){
                 String[]redir=command.split("2>",2);
                 command=redir[0].trim();
                 errorFile=redir[1].trim();
-            }else if(command.contains("1>")){
+            }
+            else if(command.contains("1>")){
                 String[]redir=command.split("1>",2);
                 command=redir[0].trim();
                 outputFile=redir[1].trim();
-            }else if(command.contains(">")){
+            }
+            else if(command.contains(">")){
                 String[]redir=command.split(">",2);
                 command=redir[0].trim();
                 outputFile=redir[1].trim();
