@@ -83,7 +83,7 @@ public class Main {
                 outputFile=redir[1].trim();
             }else if(command.contains(">")){
                 String[]redir=command.split(">",2);
-                command.redir[0].trim();
+                command=redir[0].trim();
                 outputFile=redir[1].trim();
             }
 
