@@ -116,7 +116,7 @@ public class Main {
                 System.out.println(currentDirectory.getAbsolutePath());
                 continue;
             }
-            if(command.contains("jobs")){
+            if(command.equals("jobs")){
                 continue;
             }
             if(command.startsWith("cd")){
