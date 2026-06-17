@@ -3,6 +3,8 @@ import java.io.File;
 import java.util.ArrayList;
 
 public class Main {
+    static Process backgroundProcess =null;
+    static String backgroundCommand =null;
     static ArrayList<String>parseCommand(String command){
         ArrayList<String> parts=new ArrayList<>();
         StringBuilder current=new StringBuilder();
@@ -117,6 +119,9 @@ public class Main {
                 continue;
             }
             if(command.equals("jobs")){
+                if(backgroundProcess != null && backgroundProcess.isAlive()){
+                    System.out.printf("[1]+ Running%-17s%s%n", "", backgroundCommand);
+                }
                 continue;
             }
             if(command.startsWith("cd")){
@@ -268,6 +273,8 @@ public class Main {
 
                     Process process = pb.start();
                     if(backgroundJob){
+                        backgroundProcess =process;
+                        backgroundCommand =command + " &";
                         System.out.println("[1] "+process.pid());
                     }else{
                         process.waitFor();
