@@ -192,12 +192,14 @@ public class Main {
 
                     if(outputFile!=null){
                         pb.redirectOutput(new File(outputFile));
+                    }else{
+                        pb.redirectOutput(ProcessBuilder.Redirect.INHERIT);
                     }
+
                     if(errorFile!=null){
                         pb.redirectError(new File(errorFile));
-                    }
-                    if(outputFile==null && errorFile==null){
-                        pb.inheritIO();
+                    }else{
+                        pb.redirectError(ProcessBuilder.Redirect.INHERIT);
                     }
 
                     Process process = pb.start();
