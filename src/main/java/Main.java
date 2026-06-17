@@ -212,6 +212,16 @@ public class Main {
             String[]parts=partsList.toArray(new String[0]);
             String cmd = parts[0];
 
+            boolean backgroundJob=false;
+            if(partsList.size()>0 && partsList.get(partsList.size()-1).equals("&")){
+                backgroundJob=true;
+                partsList.remove(partsList.size()-1);
+
+                parts=partsList.toArray(new String[0]);
+
+                cmd=parts[0]
+            }
+
             String pathEnv = System.getenv("PATH");
             String[] dirs = pathEnv.split(File.pathSeparator);
 
@@ -257,9 +267,12 @@ public class Main {
                     }
 
                     Process process = pb.start();
-                    process.waitFor();
-
-                    executed = true;
+                    if(backgroundJob){
+                        System.out.println("[1] "+process.pid());
+                    }else{
+                        process.waitFor();
+                    }
+                    executed=true;
                     break;
                 }
             }
