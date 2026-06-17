@@ -134,7 +134,7 @@ public class Main {
                     System.out.println(result);
                 }
                 if(errorFile!=null){
-                    new java.io.PrintWriter(errorFile).close()
+                    new java.io.PrintWriter(errorFile).close();
                 }
 
                 continue;
