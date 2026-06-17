@@ -21,6 +21,10 @@ public class Main {
             }
             if(command.startsWith("cd")){
                 String path=command.substring(3);
+                if(path.equals("~")){
+                    currentDirectory=new File(System.getenv("HOME"));
+                    continue;
+                }
 
                 File newDir;
                 if(path.startsWith("/")){
@@ -50,7 +54,7 @@ public class Main {
 
                 String arg = command.substring(5);
 
-                if (arg.equals("echo") || arg.equals("exit") || arg.equals("type")||arg.equals("pwd")) {
+                if (arg.equals("echo") || arg.equals("exit") || arg.equals("type")||arg.equals("pwd")||arg.equals("cd")) {
                     System.out.println(arg + " is a shell builtin");
                     continue;
                 }
