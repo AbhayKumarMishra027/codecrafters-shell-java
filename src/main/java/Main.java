@@ -219,7 +219,7 @@ public class Main {
 
                 parts=partsList.toArray(new String[0]);
 
-                cmd=parts[0]
+                cmd=parts[0];
             }
 
             String pathEnv = System.getenv("PATH");
@@ -240,7 +240,7 @@ public class Main {
                         if(appendMode){
                             pb.redirectOutput(
                                 ProcessBuilder.Redirect.appendTo(
-                                    new File(outputFile)
+                                    new File(outputFile);
                                 )
                             );
                         }
