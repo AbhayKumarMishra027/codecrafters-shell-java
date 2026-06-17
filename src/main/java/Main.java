@@ -125,6 +125,7 @@ public class Main {
                 argsList.remove(0);
 
                 String result=String.join(" ",argsList);
+
                 if(outputFile!=null){
                     java.io.PrintWriter pw=new java.io.PrintWriter(outputFile);
                     pw.println(result);
@@ -132,6 +133,10 @@ public class Main {
                 }else{
                     System.out.println(result);
                 }
+                if(errorFile!=null){
+                    new java.io.PrintWriter(errorFile).close()
+                }
+
                 continue;
             }
 
