@@ -131,9 +131,10 @@ public class Main {
                 continue;
             }
             if(command.equals("jobs")){
-                for(int i=0;i<jobsList.size();i++){
-                    Job job=jobsList.get(i);
+                ArrayList<job>removeJobs=new ArrayList<>();
 
+                for(int i=0;i<jobsList.size();i++){
+                    Job job=jobList.get(i);
                     char marker=' ';
 
                     if(i==jobsList.size()-1){
@@ -141,14 +142,25 @@ public class Main {
                     }else if(i==jobsList.size()-2){
                         marker='-';
                     }
-                    System.out.printf(
-                        "[%d]%c %-24s %s%n",
-                        job.jobNumber,
-                        marker,
-                        "Running",
-                        job.command
-                    );
+
+                    if(job.process.isAlive()){
+                        System.out.printf(
+                            "[%d]%c %-24s %s%n",
+                            job.jobNumber,
+                            marker,
+                            "Running",
+                            job.command
+                        );
+                    }else{
+                        String doneCommand=job.command;
+                        if(doneCommand.endsWith(" &")){
+                            doneCommand=doneCommand.substring(0,doneCommand.length()-2);
+                        }
+                        System.out.printf("[%d]%c %-24s %s%n",job.jobNumber,marker,"Done",doneCommand);
+                        removeJobs.add(job);
+                    }
                 }
+                jobsList.removeAll(removeJobs);
                 continue;
             }
             if(command.startsWith("cd")){
