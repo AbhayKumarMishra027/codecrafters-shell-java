@@ -8,10 +8,10 @@ public class Main {
         Process process;
         String command;
 
-        Job(int jobNummber,Process process,String command){
+        Job(int jobNumber,Process process,String command){
             this.jobNumber=jobNumber;
             this.process=process;
-            this.command=commmand;
+            this.command=command;
         }
     }
     static ArrayList<Job>jobsList=new ArrayList<>();
