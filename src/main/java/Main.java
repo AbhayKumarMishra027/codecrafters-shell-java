@@ -70,6 +70,17 @@ public class Main {
             System.out.print("$ ");
             String command = scanner.nextLine();
 
+            String outputFile=null;
+            if(command.contains("1>")){
+                String[]redir=command.spit("1>",2);
+                command=redir[0].trim();
+                outputFile=redir[1].trim();
+            }else if(command.contains(">")){
+                String[]redir=command.split(">",2);
+                command=redir[0].trim();
+                outputFile=redir[1].trim();
+            }
+
             if (command.equals("exit")) {
                 break;
             }
@@ -107,7 +118,14 @@ public class Main {
                 ArrayList<String>argsList=parseCommand(command);
                 argsList.remove(0);
 
-                System.out.println(String.join(" ",argsList));
+                String result=String.join(" ",argsList);
+                if(outputFile!=null){
+                    java.io.PrintWriter pw=new java.io.PrintWriter(outputFile);
+                    pw.println(result);
+                    pw.close();
+                }else{
+                    System.out.println(result);
+                }
                 continue;
             }
 
@@ -160,7 +178,12 @@ public class Main {
 
                     ProcessBuilder pb=new ProcessBuilder(parts);
                     pb.environment().put("PATH",System.getenv("PATH"));
-                    pb.inheritIO();
+                    if(outputFile!=null){
+                        pb.redirectOutput(new File(outputFile));
+                        pb.redirectError(ProcessBuilder.Redirect.INHERIT);
+                    }else{
+                        pb.inheritIO();
+                    }
 
                     Process process = pb.start();
                     process.waitFor();
