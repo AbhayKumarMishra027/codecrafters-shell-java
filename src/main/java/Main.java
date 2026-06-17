@@ -274,7 +274,7 @@ public class Main {
                     Process process = pb.start();
                     if(backgroundJob){
                         backgroundProcess =process;
-                        backgroundCommand =command + " &";
+                        backgroundCommand =command;
                         System.out.println("[1] "+process.pid());
                     }else{
                         process.waitFor();
