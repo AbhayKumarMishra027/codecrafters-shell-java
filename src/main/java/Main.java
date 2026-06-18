@@ -315,9 +315,11 @@ public class Main {
                 String[]rightParts=parseCommand(rightCmd).toArray(new String[0]);
                 
                 ProcessBuilder pb1=new ProcessBuilder(leftParts);
+                pb1.redirectError(ProcessBuilder.Redirect.INHERIT);
                 pb1.environment().put("PATH",System.getenv("PATH"));
 
                 ProcessBuilder pb2=new ProcessBuilder(rightParts);
+                pb2.redirectError(ProcessBuilder.Redirect.INHERIT);
                 pb2.environment().put("PATH",System.getenv("PATH"));
 
                 Process p1=pb1.start();
