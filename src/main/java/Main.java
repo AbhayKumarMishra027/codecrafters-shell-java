@@ -306,6 +306,30 @@ public class Main {
                 continue;
             }
 
+            if(command.contains("|")){
+                String[]cmds=command.split("\\|",2);
+                String leftCmd=cmds[0].trim();
+                String rightCmd=cmds[1].trim();
+
+                String[]rightParts=parseCommand(rightCmd).toArray(new String[0]);
+                Process p1=new ProcessBuilder(leftParts).start();
+                Process p2=new ProcessBuilder(rightParts).start();
+
+                Thread pipeThread=new Thread(()->{
+                    try{
+                        p1.getInputStream().transferTo(p2.getOutputStream());
+                        p2.geteOutputStream().close();
+                    }catch(Exception e){}
+                });
+                pipeThread.start();
+                p2.getInputStream().transferTo(System.out);
+
+                p1.waitFor();
+                p2.waitFor();
+
+                continue;
+            }
+
             ArrayList<String>partsList=parseCommand(command);
             String[]parts=partsList.toArray(new String[0]);
             String cmd = parts[0];
