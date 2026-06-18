@@ -112,9 +112,9 @@ public class Main {
                     marker='-';
                 }
                 String doneCommand=job.command;
-                // if(doneCommand.endsWith(" &")){
-                //     doneCommand=doneCommand.substring(0,doneCommand.length()-2);
-                // }
+                if(doneCommand.endsWith(" &")){
+                    doneCommand=doneCommand.substring(0,doneCommand.length()-2);
+                }
                 System.out.printf(
                     "[%d]%c %-24s %s%n",
                     job.jobNumber,
@@ -211,9 +211,9 @@ public class Main {
                         );
                     }else{
                         String doneCommand=job.command;
-                        // if(doneCommand.endsWith(" &")){
-                        //     doneCommand=doneCommand.substring(0,doneCommand.length()-2);
-                        // }
+                        if(doneCommand.endsWith(" &")){
+                            doneCommand=doneCommand.substring(0,doneCommand.length()-2);
+                        }
                         System.out.printf(
                             "[%d]%c %-24s %s%n",
                             job.jobNumber,
