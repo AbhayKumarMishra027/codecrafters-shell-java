@@ -96,8 +96,15 @@ public class Main {
         ArrayList<Job>removeJobs=new ArrayList<>();
         for(int i=0;i<jobsList.size();i++){
             Job job=jobsList.get(i);
+            boolean finished;
+            try{
+                job.process.exitValue();
+                finished=true;
+            }catch(IllegalThreadStateException e){
+                finished=false;
+            }
 
-            if(!job.process.isAlive()){
+            if(finished){
                 char marker=' ';
                 if(i==jobsList.size()-1){
                     marker='+';
@@ -105,9 +112,9 @@ public class Main {
                     marker='-';
                 }
                 String doneCommand=job.command;
-                if(doneCommand.endsWith(" &")){
-                    doneCommand=doneCommand.substring(0,doneCommand.length()-2);
-                }
+                // if(doneCommand.endsWith(" &")){
+                //     doneCommand=doneCommand.substring(0,doneCommand.length()-2);
+                // }
                 System.out.printf(
                     "[%d]%c %-24s %s%n",
                     job.jobNumber,
@@ -131,6 +138,8 @@ public class Main {
             reapJobs();
             System.out.print("$ ");
             String command = scanner.nextLine();
+            
+            String originalCommand =command;
 
             String errorFile=null;
             String outputFile=null;
@@ -202,9 +211,9 @@ public class Main {
                         );
                     }else{
                         String doneCommand=job.command;
-                        if(doneCommand.endsWith(" &")){
-                            doneCommand=doneCommand.substring(0,doneCommand.length()-2);
-                        }
+                        // if(doneCommand.endsWith(" &")){
+                        //     doneCommand=doneCommand.substring(0,doneCommand.length()-2);
+                        // }
                         System.out.printf(
                             "[%d]%c %-24s %s%n",
                             job.jobNumber,
@@ -393,7 +402,7 @@ public class Main {
                             new Job(
                                 jobNumber,
                                 process,
-                                command
+                                originalCommand
                             )
                         );
                         System.out.println("["+jobNumber+"] "+process.pid());
