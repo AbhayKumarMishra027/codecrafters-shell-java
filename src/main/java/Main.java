@@ -313,8 +313,15 @@ public class Main {
 
                 String[]leftParts=parseCommand(leftCmd).toArray(new String[0]);
                 String[]rightParts=parseCommand(rightCmd).toArray(new String[0]);
-                Process p1=new ProcessBuilder(leftParts).start();
-                Process p2=new ProcessBuilder(rightParts).start();
+                
+                ProcessBuilder pb1=new ProcessBuilder(leftParts);
+                pb1.environment().put("PATH",System.getenv("PATH"));
+
+                processBuilder pb2=new ProcessBuilder(rightParts);
+                pb2.environment().put("PATH",System.getenv("PATH"));
+
+                Process p1=pb1.start();
+                Process p2=pb2.start();
 
                 Thread pipeThread=new Thread(()->{
                     try{
