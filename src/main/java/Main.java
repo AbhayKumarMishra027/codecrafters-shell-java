@@ -366,17 +366,21 @@ public class Main {
                 String pathEnv = System.getenv("PATH");
                 String[] dirs = pathEnv.split(File.pathSeparator);
 
+                boolean found=false;
                 for (String dir : dirs) {
 
                     File file = new File(dir, arg);
 
                     if (file.exists() && file.canExecute()) {
                         System.out.println(arg + " is " + file.getAbsolutePath());
+                        found=true;
                         break;
                     }
                 }
 
-                System.out.println(arg + ": not found");
+                if (!found) {
+                    System.out.println(arg + ": not found");
+                }
 
                 continue;
             }
