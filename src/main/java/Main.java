@@ -322,11 +322,14 @@ public class Main {
                         p2.getOutputStream().close();
                     }catch(Exception e){}
                 });
-                pipeThread.start();
-                p2.getInputStream().transferTo(System.out);
-
-                p1.waitFor();
+                Thread outputThread=new Thread->{
+                    try{
+                        p2.getInputStream().transferTo(System.out);
+                    }catch(Exception e){}
+                }
+                outputThread.start();
                 p2.waitFor();
+                p1.destroy();
 
                 continue;
             }
