@@ -76,32 +76,32 @@ public class Main {
     }
 
     static void reapJobs(){
-        // ArrayList<Job>removeJobs=new ArrayList<>();
-        // for(int i=0;i<jobsList.size();i++){
-        //     Job job=jobsList.get(i);
+        ArrayList<Job>removeJobs=new ArrayList<>();
+        for(int i=0;i<jobsList.size();i++){
+            Job job=jobsList.get(i);
 
-        //     if(!job.process.isAlive()){
-        //         char marker=' ';
-        //         if(i==jobsList.size()-1){
-        //             marker='+';
-        //         }else if(i==jobsList.size()-2){
-        //             marker='-';
-        //         }
-        //         String doneCommand=job.command;
-        //         if(doneCommand.endsWith(" &")){
-        //             doneCommand=doneCommand.substring(0,doneCommand.length()-2);
-        //         }
-        //         System.out.printf(
-        //             "[%d]%c %-24s %s%n",
-        //             job.jobNumber,
-        //             marker,
-        //             "Done",
-        //             doneCommand
-        //         );
-        //         removeJobs.add(job);
-        //     }
-        // }
-        // jobsList.removeAll(removeJobs);
+            if(!job.process.isAlive()){
+                char marker=' ';
+                if(i==jobsList.size()-1){
+                    marker='+';
+                }else if(i==jobsList.size()-2){
+                    marker='-';
+                }
+                String doneCommand=job.command;
+                if(doneCommand.endsWith(" &")){
+                    doneCommand=doneCommand.substring(0,doneCommand.length()-2);
+                }
+                System.out.printf(
+                    "[%d]%c %-24s %s%n",
+                    job.jobNumber,
+                    marker,
+                    "Done",
+                    doneCommand
+                );
+                removeJobs.add(job);
+            }
+        }
+        jobsList.removeAll(removeJobs);
     }
 
     public static void main(String[] args) throws Exception {
