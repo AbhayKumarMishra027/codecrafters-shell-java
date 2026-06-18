@@ -15,7 +15,7 @@ public class Main {
         }
     }
     static ArrayList<Job>jobsList=new ArrayList<>();
-    static int nextJobNumber=1;
+
 
     static ArrayList<String>parseCommand(String command){
         ArrayList<String> parts=new ArrayList<>();
@@ -73,6 +73,22 @@ public class Main {
             parts.add(current.toString());
         }
         return parts;
+    }
+    static int getNextJobNumber(){
+        int num=1;
+        while(true){
+            boolean used=false;
+            for(Job job:jobsList){
+                if(job.jobNumber==num){
+                    used=true;
+                    break;
+                }
+            }
+            if(!used){
+                return num;
+            }
+            num++;
+        }
     }
 
     static void reapJobs(){
@@ -350,7 +366,7 @@ public class Main {
 
                     Process process = pb.start();
                     if(backgroundJob){
-                        int jobNumber=nextJobNumber++;
+                        int jobNumber=getNextJobNumber();
                         jobsList.add(
                             new Job(
                                 jobNumber,
