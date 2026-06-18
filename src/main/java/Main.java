@@ -317,7 +317,7 @@ public class Main {
                 pb1.environment().put("PATH",System.getenv("PATH"));
                 pb1.redirectError(ProcessBuilder.Redirect.INHERIT);
 
-                ProcessBuilder pb2=new ProcessBuilder(leftParts);
+                ProcessBuilder pb2=new ProcessBuilder(rightParts);
                 pb2.environment().put("PATH",System.getenv("PATH"));
                 pb2.redirectError(ProcessBuilder.Redirect.INHERIT);
 
