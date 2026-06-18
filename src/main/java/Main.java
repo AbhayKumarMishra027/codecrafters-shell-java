@@ -233,47 +233,29 @@ public class Main {
                 break;
             }
             if(command.contains("|")){
-                String[]cmds=command.split("\\|",2);
+                String[]cmds=command.split("\\|");
 
-                String[]leftParts=parseCommand(cmds[0].trim()).toArray(new String[0]);
-                String[]rightParts=parseCommand(cmds[1].trim()).toArray(new String[0]);
+                List<ProcessBuilder>builders =new ArrayList<>();
 
                 boolean leftBuiltin=isBuiltin(leftParts[0]);
                 boolean rightBuiltin=isBuiltin(rightParts[0]);
 
-                if(leftBuiltin && rightBuiltin){
-                    System.out.print(runBuiltinForPipeline(rightParts,currentDirectory));
-                    continue;
+
+
+                for(String cmdPart:cmds){
+                    String[]pipeParts=parseCommand(cmdPart.trim()).toArray(new String[0]);
+                    ProcessBuilder pb=new ProcessBuilder(pipeParts);
+
+                    pb.environment().put(
+                        "PATH",
+                        System.getenv("PATH")
+                    );
+                    pb.redirectError(ProcessBuilder.Redirect.INHERIT);
+                    builders.add(pb);
                 }
 
-                if(leftBuiltin && !rightBuiltin){
-                    String input=runBuiltinForPipeline(leftParts,currentDirectory);
-                    ProcessBuilder pb=new ProcessBuilder(rightParts);
-                    pb.environment().put("PATH",System.getenv("PATH"));
-
-                    Process p=pb.start();
-                    p.getOutputStream().write(input.getBytes());
-                    p.getOutputStream().close();
-                    p.waitFor();
-                    p.getInputStream().transferTo(System.out);
-                    continue;
-                }
-
-                if(!leftBuiltin && rightBuiltin){
-                    System.out.print(runBuiltinForPipeline(rightParts,currentDirectory));
-                    continue;
-                }
-
-                ProcessBuilder pb1=new ProcessBuilder(leftParts);
-                pb1.environment().put("PATH",System.getenv("PATH"));
-                pb1.redirectError(ProcessBuilder.Redirect.INHERIT);
-
-                ProcessBuilder pb2=new ProcessBuilder(rightParts);
-                pb2.environment().put("PATH",System.getenv("PATH"));
-                pb2.redirectError(ProcessBuilder.Redirect.INHERIT);
-
-                List<Process>processes=ProcessBuilder.startPipeline(List.of(pb1,pb2));
-                Process last=processes.get(1);
+                List<Process>processes=ProcessBuilder.startPipeline(builders);
+                Process last=processes.get(processes.size()-1);
                 last.getInputStream().transferTo(System.out);
                 last.waitFor();
                 continue;
