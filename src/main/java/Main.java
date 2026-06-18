@@ -1,6 +1,7 @@
 import java.util.Scanner;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
     static class Job{
@@ -308,41 +309,21 @@ public class Main {
 
             if(command.contains("|")){
                 String[]cmds=command.split("\\|",2);
-                String leftCmd=cmds[0].trim();
-                String rightCmd=cmds[1].trim();
 
-                String[]leftParts=parseCommand(leftCmd).toArray(new String[0]);
-                String[]rightParts=parseCommand(rightCmd).toArray(new String[0]);
-                
+                String[]leftParts=parseCommands(cmds[1].trim()).toArray(new String[0]);
+                String[]rightParts=parseCommand(cmds[1].trim()).toArray(new String[0]);
+
                 ProcessBuilder pb1=new ProcessBuilder(leftParts);
-                pb1.redirectError(ProcessBuilder.Redirect.INHERIT);
                 pb1.environment().put("PATH",System.getenv("PATH"));
+                pb1.redirectError(ProcessBuilder.Redirect.INHERIT);
 
-                ProcessBuilder pb2=new ProcessBuilder(rightParts);
-                pb2.redirectError(ProcessBuilder.Redirect.INHERIT);
+                ProcessBuilder pb2=new ProcessBuilder(leftParts);
                 pb2.environment().put("PATH",System.getenv("PATH"));
+                pb2.redirectError(ProcessBuilder.Redirect.INHERIT);
+                pb2.redirectOutput(ProcessBuilder.Redirect.INHERIT);
 
-                Process p1=pb1.start();
-                Process p2=pb2.start();
-
-                Thread pipeThread=new Thread(()->{
-                    try{
-                        p1.getInputStream().transferTo(p2.getOutputStream());
-                        p2.getOutputStream().close();
-                    }catch(Exception e){}
-                });
-                pipeThread.start();
-                Thread outputThread=new Thread(()->{
-                    try{
-                        p2.getInputStream().transferTo(System.out);
-                    }catch(Exception e){}
-                });
-                outputThread.start();
-                p2.waitFor();
-                p1.destroy();
-                outputThread.join();
-                pipeThread.join();
-
+                List<Process>processes=ProcessBuilder.startPipeline(List.of(pb1,pb2));
+                processes.get(1).waitFor();
                 continue;
             }
 
