@@ -1,34 +1,42 @@
 [![progress-banner](https://backend.codecrafters.io/progress/shell/d596b900-6588-4035-892b-4f24d8cedf01)](https://app.codecrafters.io/users/AbhayKumarMishra027?r=2qF)
+# Custom Unix-like Shell in Java
 
-This is a starting point for Java solutions to the
-["Build Your Own Shell" Challenge](https://app.codecrafters.io/courses/shell/overview).
+A Unix-like shell built from scratch in Java as part of the CodeCrafters Shell Challenge.
 
-In this challenge, you'll build your own POSIX compliant shell that's capable of
-interpreting shell commands, running external programs and builtin commands like
-cd, pwd, echo and more. Along the way, you'll learn about shell command parsing,
-REPLs, builtin commands, and more.
+## Features
 
-**Note**: If you're viewing this repo on GitHub, head over to
-[codecrafters.io](https://codecrafters.io) to try the challenge.
+- REPL Loop
+- Built-in Commands
+  - echo
+  - type
+  - pwd
+  - cd
+  - jobs
+  - exit
+- PATH Lookup
+- External Command Execution
+- Quoting Support
+- Output/Error Redirection
+- Background Jobs
+- Job Tracking & Reaping
+- Pipelines
+- Multi-command Pipelines
 
-# Passing the first stage
+## Concepts Used
 
-The entry point for your `shell` implementation is in `src/main/java/Main.java`.
-Study and uncomment the relevant code, then run the command below to execute the
-tests on our servers:
+- Process Management
+- Inter-Process Communication (IPC)
+- Pipes
+- File Descriptors
+- Shell Parsing
+- Job Control
+- Process Reaping
 
-```sh
-codecrafters submit
-```
+## Technologies
 
-Time to move on to the next stage!
+- Java
+- ProcessBuilder API
 
-# Stage 2 & beyond
+## Challenge
 
-Note: This section is for stages 2 and beyond.
-
-1. Ensure you have `mvn` installed locally
-1. Run `./your_program.sh` to run your program, which is implemented in
-   `src/main/java/Main.java`.
-1. Run `codecrafters submit` to submit your solution to CodeCrafters. Test
-   output will be streamed to your terminal.
+Built while completing the CodeCrafters Shell Challenge.
