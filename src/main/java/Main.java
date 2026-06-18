@@ -170,9 +170,7 @@ public class Main {
                     }
                 }
 
-                if (!found) {
-                    return arg + ": not found"+System.lineSeparator();
-                }
+                return arg + ": not found"+System.lineSeparator();
             }
             return "";
     }
@@ -367,8 +365,6 @@ public class Main {
 
                 String pathEnv = System.getenv("PATH");
                 String[] dirs = pathEnv.split(File.pathSeparator);
-
-                boolean found = false;
 
                 for (String dir : dirs) {
 
