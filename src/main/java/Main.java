@@ -317,7 +317,7 @@ public class Main {
                 ProcessBuilder pb1=new ProcessBuilder(leftParts);
                 pb1.environment().put("PATH",System.getenv("PATH"));
 
-                processBuilder pb2=new ProcessBuilder(rightParts);
+                ProcessBuilder pb2=new ProcessBuilder(rightParts);
                 pb2.environment().put("PATH",System.getenv("PATH"));
 
                 Process p1=pb1.start();
@@ -338,6 +338,8 @@ public class Main {
                 outputThread.start();
                 p2.waitFor();
                 p1.destroy();
+                outputThread.join();
+                pipeThread.join();
 
                 continue;
             }
