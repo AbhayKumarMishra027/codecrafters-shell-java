@@ -372,14 +372,11 @@ public class Main {
 
                     if (file.exists() && file.canExecute()) {
                         System.out.println(arg + " is " + file.getAbsolutePath());
-                        found = true;
                         break;
                     }
                 }
 
-                if (!found) {
-                    System.out.println(arg + ": not found");
-                }
+                System.out.println(arg + ": not found");
 
                 continue;
             }
