@@ -128,6 +128,55 @@ public class Main {
         jobsList.removeAll(removeJobs);
     }
 
+
+    static boolean isBuiltin(String cmd){
+        return cmd.equals("echo")||cmd.equals("type")||cmd.equals("pwd")||cmd.equals("cd")||cmd.equals("jobs")||cmd.equals("exit");
+    }
+    static String runBuiltinForPipeline(String[] parts,File currentDirectory){
+        String cmd=parts[0];
+
+        if(cmd.equals("echo")){
+            StringBuilder sb=new StringBuilder();
+
+            for(int i=1;i<parts.length;i++){
+                if(i>1)sb.append(" ");
+                sb.append(parts[i]);
+            }
+            sb.append(System.lineSeparator());
+            return sb.toString();
+        }
+        if(cmd.equals("pwd")){
+            return currentDirectory.getAbsolutePath()+System.lineSeparator();
+        }
+        if(cmd.equals("type")) {
+
+                String arg =parts[1];
+
+                if(arg.equals("echo") || arg.equals("exit") || arg.equals("type")||arg.equals("pwd")||arg.equals("cd")||arg.equals("jobs")) {
+                    return arg+" is a shell builtin"+System.lineSeparator();
+                }
+
+                String pathEnv = System.getenv("PATH");
+                String[] dirs = pathEnv.split(File.pathSeparator);
+
+                boolean found = false;
+
+                for (String dir : dirs) {
+
+                    File file = new File(dir, arg);
+
+                    if (file.exists() && file.canExecute()) {
+                        return arg + " is " + file.getAbsolutePath()+System.lineSeparator();
+                    }
+                }
+
+                if (!found) {
+                    return arg + ": not found"+System.lineSeparator();
+                }
+            }
+            return "";
+    }
+
     public static void main(String[] args) throws Exception {
 
         Scanner scanner = new Scanner(System.in);
@@ -182,6 +231,52 @@ public class Main {
 
             if (command.equals("exit")) {
                 break;
+            }
+            if(command.contains("|")){
+                String[]cmds=command.split("\\|",2);
+
+                String[]leftParts=parseCommand(cmds[0].trim()).toArray(new String[0]);
+                String[]rightParts=parseCommand(cmds[1].trim()).toArray(new String[0]);
+
+                boolean leftBuiltin=isBuiltin(leftParts[0]);
+                boolean rightBuiltin=isBuiltin(rightParts[0]);
+
+                if(leftBuiltin && rightBuiltin){
+                    System.out.print(runBuiltinForPipeline(rightParts,currentDirectory));
+                    continue;
+                }
+
+                if(leftBuiltin && !rightBuiltin){
+                    String input=runBuiltinForPipeline(leftParts,currentDirectory);
+                    ProcessBuilder pb=new ProcessBuilder(rightParts);
+                    pb.environment().put("PATH",System.getenv("PATH"));
+
+                    Process p=pb.start();
+                    p.getOutputStream().write(input.getBytes());
+                    p.getOutputStream().close();
+                    p.waitFor();
+                    p.getInputStream().transferTo(System.out);
+                    continue;
+                }
+
+                if(!leftBuiltin && rightBuiltin){
+                    System.out.print(runBuiltinForPipeline(rightParts,currentDirectory));
+                    continue;
+                }
+
+                ProcessBuilder pb1=new ProcessBuilder(leftParts);
+                pb1.environment().put("PATH",System.getenv("PATH"));
+                pb1.redirectError(ProcessBuilder.Redirect.INHERIT);
+
+                ProcessBuilder pb2=new ProcessBuilder(rightParts);
+                pb2.environment().put("PATH",System.getenv("PATH"));
+                pb2.redirectError(ProcessBuilder.Redirect.INHERIT);
+
+                List<Process>processes=ProcessBuilder.startPipeline(List.of(pb1,pb2));
+                Process last=processes.get(1);
+                last.getInputStream().transferTo(System.out);
+                last.waitFor();
+                continue;
             }
             if(command.equals("pwd")){
                 System.out.println(currentDirectory.getAbsolutePath());
@@ -316,26 +411,7 @@ public class Main {
                 continue;
             }
 
-            if(command.contains("|")){
-                String[]cmds=command.split("\\|",2);
-
-                String[]leftParts=parseCommand(cmds[0].trim()).toArray(new String[0]);
-                String[]rightParts=parseCommand(cmds[1].trim()).toArray(new String[0]);
-
-                ProcessBuilder pb1=new ProcessBuilder(leftParts);
-                pb1.environment().put("PATH",System.getenv("PATH"));
-                pb1.redirectError(ProcessBuilder.Redirect.INHERIT);
-
-                ProcessBuilder pb2=new ProcessBuilder(rightParts);
-                pb2.environment().put("PATH",System.getenv("PATH"));
-                pb2.redirectError(ProcessBuilder.Redirect.INHERIT);
-
-                List<Process>processes=ProcessBuilder.startPipeline(List.of(pb1,pb2));
-                Process last=processes.get(1);
-                last.getInputStream().transferTo(System.out);
-                last.waitFor();
-                continue;
-            }
+            
 
             ArrayList<String>partsList=parseCommand(command);
             String[]parts=partsList.toArray(new String[0]);
