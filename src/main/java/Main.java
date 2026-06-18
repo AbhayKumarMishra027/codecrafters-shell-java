@@ -320,10 +320,11 @@ public class Main {
                 ProcessBuilder pb2=new ProcessBuilder(leftParts);
                 pb2.environment().put("PATH",System.getenv("PATH"));
                 pb2.redirectError(ProcessBuilder.Redirect.INHERIT);
-                pb2.redirectOutput(ProcessBuilder.Redirect.INHERIT);
 
                 List<Process>processes=ProcessBuilder.startPipeline(List.of(pb1,pb2));
-                processes.get(1).waitFor();
+                Process last=processes.get(1);
+                last.getInputStream().transferTo(System.out);
+                last.waitFor();
                 continue;
             }
 
