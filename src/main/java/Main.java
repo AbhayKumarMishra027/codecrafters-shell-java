@@ -310,7 +310,7 @@ public class Main {
             if(command.contains("|")){
                 String[]cmds=command.split("\\|",2);
 
-                String[]leftParts=parseCommand(cmds[1].trim()).toArray(new String[0]);
+                String[]leftParts=parseCommand(cmds[0].trim()).toArray(new String[0]);
                 String[]rightParts=parseCommand(cmds[1].trim()).toArray(new String[0]);
 
                 ProcessBuilder pb1=new ProcessBuilder(leftParts);
