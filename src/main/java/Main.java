@@ -237,11 +237,6 @@ public class Main {
 
                 List<ProcessBuilder>builders =new ArrayList<>();
 
-                boolean leftBuiltin=isBuiltin(leftParts[0]);
-                boolean rightBuiltin=isBuiltin(rightParts[0]);
-
-
-
                 for(String cmdPart:cmds){
                     String[]pipeParts=parseCommand(cmdPart.trim()).toArray(new String[0]);
                     ProcessBuilder pb=new ProcessBuilder(pipeParts);
