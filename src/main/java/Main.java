@@ -232,6 +232,21 @@ public class Main {
             }
             if(command.contains("|")){
                 String[]cmds=command.split("\\|");
+                boolean hasBuiltin=false;
+                for(String cmdPart:cmds){
+                    String[]pipeParts=parseCommand(cmdPart.trim()).toArray(new String[0]);
+                    if(isBuiltin(pipeParts[0])){
+                        hasBuiltin=true;
+                        break;
+                    }
+                }
+                if(hasBuiltin){
+                    String[]lastParts=parseCommand(cmds[cmds.length-1].trim()).toArray(new String[0]);
+                    if(isBuiltin(lastParts[0])){
+                        System.out.print(runBuiltinForPipeline(lastParts,currentDirectory));
+                        continue;
+                    }
+                }
 
                 List<ProcessBuilder>builders =new ArrayList<>();
 
