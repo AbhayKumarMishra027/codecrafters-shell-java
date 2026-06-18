@@ -318,7 +318,7 @@ public class Main {
                 Thread pipeThread=new Thread(()->{
                     try{
                         p1.getInputStream().transferTo(p2.getOutputStream());
-                        p2.geteOutputStream().close();
+                        p2.getOutputStream().close();
                     }catch(Exception e){}
                 });
                 pipeThread.start();
