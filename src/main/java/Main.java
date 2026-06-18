@@ -311,6 +311,7 @@ public class Main {
                 String leftCmd=cmds[0].trim();
                 String rightCmd=cmds[1].trim();
 
+                String[]leftParts=parseCommand(leftCmd).toArray(new String[0]);
                 String[]rightParts=parseCommand(rightCmd).toArray(new String[0]);
                 Process p1=new ProcessBuilder(leftParts).start();
                 Process p2=new ProcessBuilder(rightParts).start();
